@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Grouped alerts arrive as one PR instead of six, and one PR at a time
+    # means `npm audit` in `security:check` only has one tree to reason about.
+    open-pull-requests-limit: 1
+    groups:
+      security-dependencies:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-dependencies:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
