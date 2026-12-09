@@ -20,6 +20,7 @@ LABEL org.opencontainers.image.source="https://github.com/PointCommunity/pointvi
       org.opencontainers.image.revision="${POINTVIEW_SOURCE_REVISION}"
 
 RUN apt-get update \
+  && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends ca-certificates git \
   && rm -rf /var/lib/apt/lists/* \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
