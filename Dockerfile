@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM --platform=${TARGETPLATFORM} node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS build
+FROM --platform=${TARGETPLATFORM} node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 
 WORKDIR /workspace
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -13,7 +13,7 @@ RUN npm run build \
   && npm prune --omit=dev \
   && npm cache clean --force
 
-FROM --platform=${TARGETPLATFORM} node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS runtime
+FROM --platform=${TARGETPLATFORM} node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS runtime
 
 ARG POINTVIEW_SOURCE_REVISION=unknown
 LABEL org.opencontainers.image.source="https://github.com/PointCommunity/pointview" \
